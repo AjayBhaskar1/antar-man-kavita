@@ -107,7 +107,7 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .card-copy h3 { font-family: "Tiro Devanagari Hindi", serif; font-size: 27px; margin: 0 0 10px; font-weight: 400; }
 .card-copy > p:not(.date) { color: var(--muted); line-height: 1.8; min-height: 65px; font-size: 14px; }
 .read-button { padding: 0; background: transparent; color: var(--maroon); border: 0; border-bottom: 1px solid var(--saffron); height: 32px; display: flex; align-items: center; gap: 18px; font-family: inherit; cursor: pointer; }
-.uploaded-card .card-image { height: 180px; background: linear-gradient(135deg, #eadcc0, #c79572); display: grid; place-items: center; color: var(--maroon); font-size: 58px; }
+.uploaded-card .card-image { height: 320px; background: linear-gradient(135deg, #eadcc0, #c79572); display: grid; place-items: center; color: var(--maroon); font-size: 58px; }
 .uploaded-card .card-image::before { content: "अ"; }
 .uploaded-card .card-image.has-image::before { content: none; }
 .uploaded-card .card-image img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -201,6 +201,7 @@ footer p { color: var(--muted); font-size: 12px; }
   .poem-grid { grid-template-columns: 1fr; }
   .featured { grid-column: auto; }
   .featured .card-image, .card-image { height: 260px; }
+  .uploaded-card .card-image { height: 260px; }
   .collection { align-items: flex-start; flex-direction: column; gap: 35px; }
   .collection-actions { flex-direction: column; width: 100%; }
   .collection-actions button { width: 100%; justify-content: space-between; }
