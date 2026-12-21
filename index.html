@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#7a1f20" />
-    <title>अंतरमन — हिंदी कविताएँ</title>
+    <title>Ajay Ojha — हिंदी कविताएँ</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237a2425'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23fff7e8' font-size='34'%3Eअं%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -13,8 +13,8 @@
       <a class="brand" href="#" aria-label="अंतरमन मुखपृष्ठ">
         <span class="brand-mark">अं</span>
         <span>
-          <strong>अंतरमन</strong>
-          <small>कविताओं का घर</small>
+          <strong>Ajay Ojha</strong>
+          <small>कवि · लेखक</small>
         </span>
       </a>
       <nav aria-label="मुख्य नेविगेशन">
@@ -22,6 +22,7 @@
         <a href="#poems">कविताएँ</a>
         <a href="#collection">संग्रह</a>
         <a href="#about">लेखक</a>
+        <button class="nav-upload" id="openUpload" type="button"><span>＋</span> कविता अपलोड</button>
       </nav>
       <button class="theme-button" id="themeButton" aria-label="रंग मोड बदलें">◐</button>
     </header>
@@ -60,7 +61,7 @@
           <a href="#collection">सभी कविताएँ <span>→</span></a>
         </div>
 
-        <div class="poem-grid">
+        <div class="poem-grid" id="poemGrid">
           <article class="poem-card featured" data-title="खामोशी का सफर" data-author="अज्ञेय">
             <div class="card-image">
               <img src="mountains.svg" alt="पहाड़ों में सुबह" />
@@ -117,7 +118,7 @@
         <div class="about-copy">
           <p class="eyebrow"><span></span> लेखक से</p>
           <h2>मैं लिखता हूँ, ताकि<br />खामोशी बोल सके</h2>
-          <p>ज़िंदगी के छोटे-बड़े पलों को शब्दों में सहेजने का प्रयास। यहाँ मिलने वाली हर कविता अपने समय की एक सच्ची अनुभूति है।</p>
+          <p>Ajay Ojha की कविताएँ जीवन, रिश्तों और स्मृतियों को सरल शब्दों में सहेजती हैं। यहाँ मिलने वाली हर कविता अपने समय की एक सच्ची अनुभूति है।</p>
           <a href="#poems">और जानें <span>→</span></a>
         </div>
       </section>
@@ -131,10 +132,34 @@
       <p class="dialog-author" id="dialogAuthor"></p>
     </dialog>
 
+    <dialog id="uploadDialog">
+      <button class="dialog-close" id="uploadClose" aria-label="बंद करें">×</button>
+      <p class="dialog-category">नई रचना</p>
+      <h2>अपनी कविता अपलोड करें</h2>
+      <form id="uploadForm">
+        <label>कविता का शीर्षक
+          <input id="poemTitle" required maxlength="80" placeholder="जैसे — घर की राह" />
+        </label>
+        <label>कविता
+          <textarea id="poemText" required rows="7" placeholder="यहाँ अपनी कविता लिखें..."></textarea>
+        </label>
+        <label>या टेक्स्ट/ऑडियो फ़ाइल चुनें
+          <input id="poemFile" type="file" accept=".txt,text/plain,audio/*" />
+        </label>
+        <button class="primary-button upload-save" id="savePoem" type="button">संग्रह में जोड़ें <span>→</span></button>
+      </form>
+    </dialog>
+
+    <div class="player" id="player" aria-live="polite">
+      <button id="playerToggle" type="button" aria-label="कविता सुनें">▶</button>
+      <div><strong id="playerTitle">कविता सुनें</strong><span id="playerStatus">प्लेयर तैयार</span></div>
+      <audio id="audioPlayer"></audio>
+    </div>
+
     <footer>
       <a class="brand footer-brand" href="#home">
         <span class="brand-mark">अं</span>
-        <span><strong>अंतरमन</strong><small>कविताओं का घर</small></span>
+        <span><strong>Ajay Ojha</strong><small>कवि · लेखक</small></span>
       </a>
       <p>© 2026 अंतरमन</p>
     </footer>

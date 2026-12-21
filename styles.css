@@ -47,6 +47,8 @@ nav { display: flex; gap: 38px; }
 nav a { color: var(--muted); text-decoration: none; font-size: 15px; position: relative; }
 nav a.active, nav a:hover { color: var(--maroon); }
 nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 24px; height: 2px; background: var(--maroon); transform: translateX(-50%); }
+.nav-upload { border: 0; background: var(--maroon); color: #fff8eb; height: 42px; padding: 0 16px; cursor: pointer; font-family: inherit; font-size: 13px; }
+.nav-upload span { margin-right: 6px; }
 .theme-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 
 .hero {
@@ -102,6 +104,10 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .card-copy h3 { font-family: "Tiro Devanagari Hindi", serif; font-size: 27px; margin: 0 0 10px; font-weight: 400; }
 .card-copy > p:not(.date) { color: var(--muted); line-height: 1.8; min-height: 65px; font-size: 14px; }
 .read-button { padding: 0; background: transparent; color: var(--maroon); border: 0; border-bottom: 1px solid var(--saffron); height: 32px; display: flex; align-items: center; gap: 18px; font-family: inherit; cursor: pointer; }
+.uploaded-card .card-image { height: 180px; background: linear-gradient(135deg, #eadcc0, #c79572); display: grid; place-items: center; color: var(--maroon); font-size: 58px; }
+.uploaded-card .card-image::before { content: "अ"; }
+.uploaded-card .card-image img { display: none; }
+.card-listen { width: 38px; height: 38px; border: 1px solid var(--saffron); border-radius: 50%; background: transparent; color: var(--maroon); cursor: pointer; margin-top: 8px; }
 
 .collection { min-height: 280px; background: var(--maroon); color: #fff9e9; display: flex; align-items: center; justify-content: space-between; padding: 55px max(24px, calc((100% - 1132px)/2)); position: relative; overflow: hidden; }
 .collection::before, .collection::after { content: "❋"; position: absolute; color: rgba(255,255,255,.07); font-size: 260px; }
@@ -127,13 +133,25 @@ dialog::backdrop { background: rgba(35,27,20,.72); backdrop-filter: blur(5px); }
 dialog h2 { font-family: "Tiro Devanagari Hindi", serif; font-size: 38px; }
 #dialogText { line-height: 2.2; color: var(--muted); min-height: 120px; }
 .dialog-author { color: var(--maroon); }
+dialog form { text-align: left; }
+dialog label { display: block; margin: 16px 0; color: var(--ink); font-size: 13px; }
+dialog input, dialog textarea { width: 100%; margin-top: 7px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 3px; padding: 11px; font: inherit; resize: vertical; }
+.upload-save { height: 48px; margin-top: 8px; }
+.player { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translate(-50%, 140px); width: min(420px, calc(100% - 30px)); height: 72px; border-radius: 5px; background: #302922; color: white; display: flex; align-items: center; gap: 14px; padding: 10px 14px; box-shadow: 0 15px 40px rgba(20,30,25,.25); transition: .35s; }
+.player.visible { transform: translate(-50%, 0); }
+.player button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--maroon); color: white; cursor: pointer; }
+.player strong, .player span { display: block; }
+.player strong { font-size: 14px; }
+.player span { color: #d4cab8; font-size: 11px; margin-top: 4px; }
+.player audio { display: none; }
 
 footer { max-width: 1132px; height: 150px; margin: 0 auto; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
 .footer-brand { transform: scale(.9); transform-origin: left center; }
 footer p { color: var(--muted); font-size: 12px; }
 
 @media (max-width: 900px) {
-  nav { display: none; }
+  nav { display: flex; }
+  nav a { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 40px; }
   .hero-copy { position: relative; z-index: 5; }
   .hero-art { position: absolute; right: -120px; opacity: .25; width: 520px; }
