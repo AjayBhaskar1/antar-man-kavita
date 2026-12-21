@@ -109,8 +109,11 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .read-button { padding: 0; background: transparent; color: var(--maroon); border: 0; border-bottom: 1px solid var(--saffron); height: 32px; display: flex; align-items: center; gap: 18px; font-family: inherit; cursor: pointer; }
 .uploaded-card .card-image { height: 180px; background: linear-gradient(135deg, #eadcc0, #c79572); display: grid; place-items: center; color: var(--maroon); font-size: 58px; }
 .uploaded-card .card-image::before { content: "अ"; }
-.uploaded-card .card-image img { display: none; }
+.uploaded-card .card-image.has-image::before { content: none; }
+.uploaded-card .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-actions { display: flex; align-items: center; gap: 10px; }
 .card-listen { width: 38px; height: 38px; border: 1px solid var(--saffron); border-radius: 50%; background: transparent; color: var(--maroon); cursor: pointer; margin-top: 8px; }
+.card-delete { margin-top: 8px; border: 0; background: transparent; color: #9a4037; cursor: pointer; font-family: inherit; padding: 8px; }
 
 .collection { min-height: 280px; background: var(--maroon); color: #fff9e9; display: flex; align-items: center; justify-content: space-between; padding: 55px max(24px, calc((100% - 1132px)/2)); position: relative; overflow: hidden; }
 .collection::before, .collection::after { content: "❋"; position: absolute; color: rgba(255,255,255,.07); font-size: 260px; }
@@ -140,7 +143,22 @@ dialog h2 { font-family: "Tiro Devanagari Hindi", serif; font-size: 38px; }
 dialog form { text-align: left; }
 dialog label { display: block; margin: 16px 0; color: var(--ink); font-size: 13px; }
 dialog input, dialog textarea { width: 100%; margin-top: 7px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 3px; padding: 11px; font: inherit; resize: vertical; }
+dialog input[type="range"] { padding: 0; accent-color: var(--maroon); }
 .upload-save { height: 48px; margin-top: 8px; }
+.crop-tools { margin: 18px 0; padding: 14px; border: 1px solid var(--line); }
+.crop-tools[hidden], .crop-result[hidden] { display: none; }
+.crop-tools > p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+.crop-viewport { width: min(100%, 360px); aspect-ratio: 3 / 2; margin: auto; overflow: hidden; position: relative; background: #e9e1d4; cursor: grab; touch-action: none; }
+.crop-viewport:active { cursor: grabbing; }
+.crop-viewport img { position: absolute; max-width: none; max-height: none; user-select: none; pointer-events: none; }
+.crop-button { margin-top: 8px; border: 1px solid var(--saffron); color: var(--maroon); background: transparent; padding: 9px 14px; cursor: pointer; font: inherit; }
+.crop-result { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+.crop-result img { width: 80px; height: 54px; object-fit: cover; border: 1px solid var(--line); }
+.form-feedback:empty { display: none; }
+.form-feedback:not(:empty) { margin: 12px 0 0; padding: 10px 12px; color: #8d2929; border: 1px solid #d5a5a0; font-size: 12px; }
+.upload-feedback { position: fixed; z-index: 40; left: 50%; bottom: 22px; transform: translate(-50%, 120px); margin: 0; padding: 14px 20px; background: var(--maroon); color: #fff8eb; box-shadow: 0 8px 26px rgba(20,15,12,.2); transition: transform .25s ease; }
+.upload-feedback.visible { transform: translate(-50%, 0); }
+.upload-feedback.error { background: #8d2929; }
 .player { position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translate(-50%, 140px); width: min(420px, calc(100% - 30px)); height: 72px; border-radius: 5px; background: #302922; color: white; display: flex; align-items: center; gap: 14px; padding: 10px 14px; box-shadow: 0 15px 40px rgba(20,30,25,.25); transition: .35s; }
 .player.visible { transform: translate(-50%, 0); }
 .player button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--maroon); color: white; cursor: pointer; }

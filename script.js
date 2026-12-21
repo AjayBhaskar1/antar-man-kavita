@@ -56,10 +56,23 @@ const uploadClose = document.getElementById("uploadClose");
 const titleInput = document.getElementById("poemTitle");
 const textInput = document.getElementById("poemText");
 const fileInput = document.getElementById("poemFile");
+const imageFileInput = document.getElementById("imageFile");
+const cropTools = document.getElementById("cropTools");
+const cropViewport = document.getElementById("cropViewport");
+const cropImage = document.getElementById("cropImage");
+const cropZoom = document.getElementById("cropZoom");
+const cropResult = document.getElementById("cropResult");
+const croppedPreview = document.getElementById("croppedPreview");
 const player = document.getElementById("player");
 const audioPlayer = document.getElementById("audioPlayer");
 const playerToggle = document.getElementById("playerToggle");
 let pendingAudioUrl = "";
+let pendingImageUrl = "";
+let croppedImageData = "";
+let cropZoomValue = 1;
+let cropOffsetX = 0;
+let cropOffsetY = 0;
+let cropPointer = null;
 
 document.getElementById("openUpload").addEventListener("click", () => uploadDialog.showModal());
 document.getElementById("heroUpload").addEventListener("click", () => uploadDialog.showModal());
@@ -79,41 +92,177 @@ fileInput.addEventListener("change", async (event) => {
   }
 });
 
-document.getElementById("savePoem").addEventListener("click", () => {
+imageFileInput.addEventListener("change", () => {
+  const file = imageFileInput.files[0];
+  if (!file) {
+    cropTools.hidden = true;
+    cropResult.hidden = true;
+    croppedImageData = "";
+    return;
+  }
+  if (pendingImageUrl) URL.revokeObjectURL(pendingImageUrl);
+  pendingImageUrl = URL.createObjectURL(file);
+  croppedImageData = "";
+  cropResult.hidden = true;
+  cropTools.hidden = false;
+  cropImage.onload = () => {
+    cropZoomValue = 1;
+    cropOffsetX = 0;
+    cropOffsetY = 0;
+    cropZoom.value = "1";
+    renderCrop();
+  };
+  cropImage.src = pendingImageUrl;
+});
+
+function renderCrop() {
+  if (!cropImage.naturalWidth || !cropViewport.clientWidth) return;
+  const width = cropViewport.clientWidth;
+  const height = cropViewport.clientHeight;
+  const baseScale = Math.max(width / cropImage.naturalWidth, height / cropImage.naturalHeight);
+  const renderedWidth = cropImage.naturalWidth * baseScale * cropZoomValue;
+  const renderedHeight = cropImage.naturalHeight * baseScale * cropZoomValue;
+  const maxOffsetX = Math.max(0, (renderedWidth - width) / 2);
+  const maxOffsetY = Math.max(0, (renderedHeight - height) / 2);
+  cropOffsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, cropOffsetX));
+  cropOffsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, cropOffsetY));
+  cropImage.style.width = `${renderedWidth}px`;
+  cropImage.style.height = `${renderedHeight}px`;
+  cropImage.style.left = `${(width - renderedWidth) / 2 + cropOffsetX}px`;
+  cropImage.style.top = `${(height - renderedHeight) / 2 + cropOffsetY}px`;
+}
+
+cropZoom.addEventListener("input", () => {
+  cropZoomValue = Number(cropZoom.value);
+  renderCrop();
+});
+
+cropViewport.addEventListener("pointerdown", (event) => {
+  cropPointer = { x: event.clientX, y: event.clientY };
+  cropViewport.setPointerCapture(event.pointerId);
+});
+cropViewport.addEventListener("pointermove", (event) => {
+  if (!cropPointer) return;
+  cropOffsetX += event.clientX - cropPointer.x;
+  cropOffsetY += event.clientY - cropPointer.y;
+  cropPointer = { x: event.clientX, y: event.clientY };
+  renderCrop();
+});
+cropViewport.addEventListener("pointerup", () => {
+  cropPointer = null;
+});
+cropViewport.addEventListener("pointercancel", () => {
+  cropPointer = null;
+});
+
+document.getElementById("applyCrop").addEventListener("click", () => {
+  if (!cropImage.naturalWidth) return;
+  const viewportRect = cropViewport.getBoundingClientRect();
+  const imageRect = cropImage.getBoundingClientRect();
+  const scaleX = imageRect.width / cropImage.naturalWidth;
+  const scaleY = imageRect.height / cropImage.naturalHeight;
+  const sourceX = Math.max(0, (viewportRect.left - imageRect.left) / scaleX);
+  const sourceY = Math.max(0, (viewportRect.top - imageRect.top) / scaleY);
+  const sourceWidth = Math.min(cropImage.naturalWidth - sourceX, viewportRect.width / scaleX);
+  const sourceHeight = Math.min(cropImage.naturalHeight - sourceY, viewportRect.height / scaleY);
+  const canvas = document.createElement("canvas");
+  canvas.width = 720;
+  canvas.height = 480;
+  const context = canvas.getContext("2d");
+  context.drawImage(cropImage, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, canvas.width, canvas.height);
+  croppedImageData = canvas.toDataURL("image/jpeg", 0.84);
+  croppedPreview.src = croppedImageData;
+  cropResult.hidden = false;
+});
+
+document.getElementById("uploadForm").addEventListener("submit", (event) => {
+  event.preventDefault();
   if (!titleInput.value.trim() || !textInput.value.trim()) {
-    titleInput.reportValidity();
-    textInput.reportValidity();
+    const missingField = !titleInput.value.trim() ? titleInput : textInput;
+    missingField.setCustomValidity("कृपया यह जानकारी भरें।");
+    missingField.reportValidity();
+    missingField.setCustomValidity("");
+    return;
+  }
+  if (imageFileInput.files.length && !croppedImageData) {
+    showFormFeedback("कविता जोड़ने से पहले चित्र का crop चुनें।", true);
     return;
   }
 
-  const uploaded = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]");
-  uploaded.unshift({
-    title: titleInput.value.trim(),
-    text: textInput.value.trim(),
-    audioUrl: ""
-  });
-  localStorage.setItem("ajay-uploaded-poems", JSON.stringify(uploaded));
-  addUploadedCard(uploaded[0], pendingAudioUrl);
+  try {
+    const uploaded = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]");
+    const poem = {
+      id: createPoemId(),
+      title: titleInput.value.trim(),
+      text: textInput.value.trim(),
+      audioUrl: "",
+      imageData: croppedImageData
+    };
+    uploaded.unshift(poem);
+    localStorage.setItem("ajay-uploaded-poems", JSON.stringify(uploaded));
+    addUploadedCard(poem, pendingAudioUrl);
+  } catch (error) {
+    console.error("कविता संग्रह में सहेजी नहीं जा सकी।", error);
+    showFormFeedback("कविता सहेजी नहीं जा सकी। कृपया फिर कोशिश करें।", true);
+    return;
+  }
+
+  showFormFeedback("");
   uploadDialog.close();
   titleInput.value = "";
   textInput.value = "";
   fileInput.value = "";
+  imageFileInput.value = "";
+  cropTools.hidden = true;
+  cropResult.hidden = true;
+  cropImage.removeAttribute("src");
+  croppedPreview.removeAttribute("src");
+  if (pendingImageUrl) URL.revokeObjectURL(pendingImageUrl);
+  pendingImageUrl = "";
+  croppedImageData = "";
   pendingAudioUrl = "";
   document.getElementById("poems").scrollIntoView({ behavior: "smooth" });
+  showUploadFeedback("कविता संग्रह में जोड़ दी गई है।");
 });
+
+function showFormFeedback(message, isError = false) {
+  const feedback = document.getElementById("formFeedback");
+  feedback.textContent = message;
+  feedback.classList.toggle("error", isError);
+}
+
+function showUploadFeedback(message, isError = false) {
+  const feedback = document.getElementById("uploadFeedback");
+  feedback.textContent = message;
+  feedback.classList.toggle("error", isError);
+  feedback.classList.add("visible");
+  window.clearTimeout(showUploadFeedback.timeout);
+  showUploadFeedback.timeout = window.setTimeout(() => feedback.classList.remove("visible"), 4000);
+}
 
 function addUploadedCard(poem, audioUrl = "") {
   const card = document.createElement("article");
   card.className = "poem-card uploaded-card";
+  card.dataset.poemId = poem.id;
   card.innerHTML = `
     <div class="card-image"><span>अ</span></div>
     <div class="card-copy">
       <p class="date">नई रचना · Ajay Ojha</p>
       <h3></h3>
       <p></p>
-      <button class="card-listen" type="button" aria-label="कविता सुनें">▶</button>
+      <div class="card-actions">
+        <button class="card-listen" type="button" aria-label="कविता सुनें">▶</button>
+        <button class="card-delete" type="button">कविता हटाएँ</button>
+      </div>
     </div>
   `;
+  if (poem.imageData) {
+    const image = document.createElement("img");
+    image.src = poem.imageData;
+    image.alt = `चित्र: ${poem.title}`;
+    card.querySelector(".card-image").classList.add("has-image");
+    card.querySelector(".card-image").append(image);
+  }
   card.querySelector("h3").textContent = poem.title;
   card.querySelector(".card-copy > p:not(.date)").textContent = poem.text;
   card.querySelector(".card-listen").addEventListener("click", () => {
@@ -123,7 +272,23 @@ function addUploadedCard(poem, audioUrl = "") {
       speakText(poem.title, poem.text);
     }
   });
+  card.querySelector(".card-delete").addEventListener("click", () => {
+    if (!window.confirm(`“${poem.title}” कविता हटानी है?`)) return;
+    try {
+      const uploaded = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]");
+      localStorage.setItem("ajay-uploaded-poems", JSON.stringify(uploaded.filter(item => item.id !== poem.id)));
+      card.remove();
+      showUploadFeedback("कविता हटा दी गई है।");
+    } catch (error) {
+      console.error("कविता हटाई नहीं जा सकी।", error);
+      showUploadFeedback("कविता हटाई नहीं जा सकी। कृपया फिर कोशिश करें।", true);
+    }
+  });
   document.getElementById("poemGrid").prepend(card);
+}
+
+function createPoemId() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 function showPlayer(title, status) {
@@ -170,4 +335,9 @@ playerToggle.addEventListener("click", () => {
   }
 });
 
-JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]").forEach(poem => addUploadedCard(poem));
+const savedPoems = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]").map(poem => ({
+  ...poem,
+  id: poem.id || createPoemId()
+}));
+localStorage.setItem("ajay-uploaded-poems", JSON.stringify(savedPoems));
+savedPoems.forEach(poem => addUploadedCard(poem));
