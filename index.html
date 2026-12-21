@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7a1f20" />
+    <title>अंतरमन — हिंदी कविताएँ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%237a2425'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23fff7e8' font-size='34'%3Eअं%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="अंतरमन मुखपृष्ठ">
+        <span class="brand-mark">अं</span>
+        <span>
+          <strong>अंतरमन</strong>
+          <small>कविताओं का घर</small>
+        </span>
+      </a>
+      <nav aria-label="मुख्य नेविगेशन">
+        <a class="active" href="#home">मुखपृष्ठ</a>
+        <a href="#poems">कविताएँ</a>
+        <a href="#collection">संग्रह</a>
+        <a href="#about">लेखक</a>
+      </nav>
+      <button class="theme-button" id="themeButton" aria-label="रंग मोड बदलें">◐</button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> आज की कविता</p>
+          <h1>कुछ शब्द<br />दिल के <em>करीब</em></h1>
+          <p class="hero-poem">
+            चाँदनी को ओढ़े जब रात उतरती है,<br />
+            हर खामोश लफ्ज़ में बात उतरती है।
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#poems">कविता पढ़ें <span>→</span></a>
+            <button class="listen-button" id="listenButton" type="button"><span>▶</span> सुनें</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="प्राचीन भारतीय कला से प्रेरित चित्र">
+          <div class="sun"></div>
+          <div class="arch arch-left"></div>
+          <div class="arch arch-right"></div>
+          <div class="peacock">♧</div>
+          <div class="lotus lotus-left">✤</div>
+          <div class="lotus lotus-right">✤</div>
+          <img src="hero.svg" alt="विंटेज परिदृश्य" />
+        </div>
+      </section>
+
+      <section class="poem-section" id="poems">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> नई रचनाएँ</p>
+            <h2>दिल से निकली बातें</h2>
+          </div>
+          <a href="#collection">सभी कविताएँ <span>→</span></a>
+        </div>
+
+        <div class="poem-grid">
+          <article class="poem-card featured" data-title="खामोशी का सफर" data-author="अज्ञेय">
+            <div class="card-image">
+              <img src="mountains.svg" alt="पहाड़ों में सुबह" />
+              <span>प्रकृति</span>
+            </div>
+            <div class="card-copy">
+              <p class="date">०७ दिसंबर २०२६</p>
+              <h3>खामोशी का सफर</h3>
+              <p>सुबह की नर्मी में, पहाड़ों की मौन कथा में—<br />मन ने अपना पथ स्वयं रचा।</p>
+              <button class="read-button" type="button">पूरी कविता <span>→</span></button>
+            </div>
+          </article>
+
+          <article class="poem-card" data-title="घर की याद" data-author="सुमन शर्मा">
+            <div class="card-image">
+              <img src="home.svg" alt="घर के पास सुनहरी शाम" />
+              <span>यादें</span>
+            </div>
+            <div class="card-copy">
+              <p class="date">३० नवंबर २०२६</p>
+              <h3>घर की याद</h3>
+              <p>वही आँगन, वही तुलसी,<br />वही शाम का सुनहरा राग।</p>
+              <button class="read-button" type="button">पूरी कविता <span>→</span></button>
+            </div>
+          </article>
+
+          <article class="poem-card" data-title="इश्क़ की बरसात" data-author="मेहा सिंह">
+            <div class="card-image">
+              <img src="rain.svg" alt="खिड़की पर बारिश" />
+              <span>प्रेम</span>
+            </div>
+            <div class="card-copy">
+              <p class="date">२४ नवंबर २०२६</p>
+              <h3>इश्क़ की बरसात</h3>
+              <p>भीगी हुई खिड़कियों से गुज़री थी तुम्हारी याद,<br />हर बूँद ने कहा—अभी बाकी है मुलाक़ात।</p>
+              <button class="read-button" type="button">पूरी कविता <span>→</span></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="collection" id="collection">
+        <div>
+          <p class="eyebrow light"><span></span> कविता संग्रह</p>
+          <h2>हर शब्द में एक दुनिया</h2>
+        </div>
+        <button type="button" id="collectionButton">संग्रह देखें <span>→</span></button>
+      </section>
+
+      <section class="about" id="about">
+        <div class="about-portrait">
+          <img src="portrait.svg" alt="कवि का चित्र" />
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow"><span></span> लेखक से</p>
+          <h2>मैं लिखता हूँ, ताकि<br />खामोशी बोल सके</h2>
+          <p>ज़िंदगी के छोटे-बड़े पलों को शब्दों में सहेजने का प्रयास। यहाँ मिलने वाली हर कविता अपने समय की एक सच्ची अनुभूति है।</p>
+          <a href="#poems">और जानें <span>→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="poemDialog">
+      <button class="dialog-close" id="dialogClose" aria-label="बंद करें">×</button>
+      <p class="dialog-category">आज की कविता</p>
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogText"></p>
+      <p class="dialog-author" id="dialogAuthor"></p>
+    </dialog>
+
+    <footer>
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark">अं</span>
+        <span><strong>अंतरमन</strong><small>कविताओं का घर</small></span>
+      </a>
+      <p>© 2026 अंतरमन</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
