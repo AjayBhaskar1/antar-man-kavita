@@ -30,16 +30,21 @@
     <main>
       <section class="hero" id="home">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> आज की कविता</p>
-          <h1>कुछ शब्द<br />दिल के <em>करीब</em></h1>
-          <p class="hero-poem">
+          <p class="eyebrow"><span></span><span id="heroSlideLabel">आज की कविता</span></p>
+          <h1 id="heroSlideTitle">कुछ शब्द<br />दिल के <em>करीब</em></h1>
+          <p class="hero-poem" id="heroSlideText">
             चाँदनी को ओढ़े जब रात उतरती है,<br />
             हर खामोश लफ्ज़ में बात उतरती है।
           </p>
           <div class="hero-actions">
-            <a class="primary-button" href="#poems">कविता पढ़ें <span>→</span></a>
+            <button class="primary-button" id="heroReadButton" type="button">कविता पढ़ें <span>→</span></button>
             <button class="listen-button" id="listenButton" type="button"><span>▶</span> सुनें</button>
             <button class="hero-upload" id="heroUpload" type="button" onclick="document.getElementById('uploadDialog').showModal()"><span>＋</span> कविता अपलोड करें</button>
+          </div>
+          <div class="hero-slide-controls" id="heroSlideControls" aria-label="कविता स्लाइडशो">
+            <button type="button" id="heroPrev" aria-label="पिछली कविता">←</button>
+            <div class="hero-slide-dots" id="heroSlideDots"></div>
+            <button type="button" id="heroNext" aria-label="अगली कविता">→</button>
           </div>
         </div>
         <div class="hero-art" aria-label="प्राचीन भारतीय कला से प्रेरित चित्र">
@@ -49,7 +54,7 @@
           <div class="peacock">♧</div>
           <div class="lotus lotus-left">✤</div>
           <div class="lotus lotus-right">✤</div>
-          <img src="hero.svg" alt="विंटेज परिदृश्य" />
+          <img id="heroSlideImage" src="hero.svg" alt="विंटेज परिदृश्य" />
         </div>
       </section>
 

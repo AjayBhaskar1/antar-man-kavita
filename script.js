@@ -79,11 +79,6 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) dialog.close();
 });
 
-listenButton.addEventListener("click", () => {
-  const text = "चाँदनी को ओढ़े जब रात उतरती है, हर खामोश लफ्ज़ में बात उतरती है।";
-  speakText("आज की कविता", text);
-});
-
 document.getElementById("collectionButton").addEventListener("click", () => {
   document.getElementById("poems").scrollIntoView({ behavior: "smooth" });
 });
@@ -249,6 +244,7 @@ document.getElementById("uploadForm").addEventListener("submit", (event) => {
     uploaded.unshift(poem);
     writeStoredArray("ajay-uploaded-poems", uploaded);
     addUploadedCard(poem, pendingAudioUrl);
+    refreshHeroSlideshow();
   } catch (error) {
     console.error("कविता संग्रह में सहेजी नहीं जा सकी।", error);
     showFormFeedback("कविता सहेजी नहीं जा सकी। कृपया फिर कोशिश करें।", true);
@@ -269,7 +265,7 @@ document.getElementById("uploadForm").addEventListener("submit", (event) => {
   pendingImageUrl = "";
   croppedImageData = "";
   pendingAudioUrl = "";
-  document.getElementById("poems").scrollIntoView({ behavior: "smooth" });
+  document.getElementById("home").scrollIntoView({ behavior: "smooth" });
   showUploadFeedback("कविता संग्रह में जोड़ दी गई है।");
 });
 
@@ -333,6 +329,7 @@ function addUploadedCard(poem, audioUrl = "") {
       const uploaded = readStoredArray("ajay-uploaded-poems");
       writeStoredArray("ajay-uploaded-poems", uploaded.filter(item => item.id !== poem.id));
       card.remove();
+      refreshHeroSlideshow();
       showUploadFeedback("कविता हटा दी गई है।");
     } catch (error) {
       console.error("कविता हटाई नहीं जा सकी।", error);
@@ -396,3 +393,108 @@ const savedPoems = readStoredArray("ajay-uploaded-poems").map(poem => ({
 }));
 writeStoredArray("ajay-uploaded-poems", savedPoems);
 savedPoems.forEach(poem => addUploadedCard(poem));
+
+let heroSlides = [];
+let heroSlideIndex = 0;
+let heroSlideTimer = null;
+
+const heroSlideTitle = document.getElementById("heroSlideTitle");
+const heroSlideText = document.getElementById("heroSlideText");
+const heroSlideImage = document.getElementById("heroSlideImage");
+const heroSlideLabel = document.getElementById("heroSlideLabel");
+const heroSlideDots = document.getElementById("heroSlideDots");
+const heroSlideControls = document.getElementById("heroSlideControls");
+
+function refreshHeroSlideshow() {
+  const uploaded = readStoredArray("ajay-uploaded-poems");
+  heroSlides = uploaded.length
+    ? uploaded
+    : [{
+        title: "आज की कविता",
+        text: "चाँदनी को ओढ़े जब रात उतरती है,\nहर खामोश लफ्ज़ में बात उतरती है।",
+        imageData: ""
+      }];
+
+  if (heroSlideIndex >= heroSlides.length) heroSlideIndex = 0;
+  renderHeroSlide(heroSlideIndex, false);
+}
+
+function renderHeroSlide(index, animate = true) {
+  if (!heroSlides.length) return;
+  heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+  const poem = heroSlides[heroSlideIndex];
+  const applySlide = () => {
+    heroSlideLabel.textContent = heroSlideIndex === 0 && heroSlides.length === 1 && !poem.id
+      ? "आज की कविता"
+      : "अपलोड की गई कविता";
+    heroSlideTitle.textContent = poem.title;
+    heroSlideText.innerHTML = String(poem.text || "").replace(/\n/g, "<br>");
+    heroSlideImage.src = poem.imageData || "hero.svg";
+    heroSlideImage.alt = poem.imageData ? `कविता चित्र: ${poem.title}` : "विंटेज परिदृश्य";
+
+    heroSlideDots.innerHTML = "";
+    heroSlides.forEach((_, dotIndex) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.classList.toggle("active", dotIndex === heroSlideIndex);
+      dot.setAttribute("aria-label", `${dotIndex + 1}वीं कविता`);
+      dot.addEventListener("click", () => {
+        renderHeroSlide(dotIndex);
+        restartHeroSlideshow();
+      });
+      heroSlideDots.append(dot);
+    });
+
+    heroSlideControls.hidden = heroSlides.length < 2;
+    heroSlideTitle.classList.remove("slide-changing");
+    heroSlideText.classList.remove("slide-changing");
+    heroSlideImage.classList.remove("slide-changing");
+  };
+
+  if (animate) {
+    heroSlideTitle.classList.add("slide-changing");
+    heroSlideText.classList.add("slide-changing");
+    heroSlideImage.classList.add("slide-changing");
+    window.setTimeout(applySlide, 180);
+  } else {
+    applySlide();
+  }
+}
+
+function restartHeroSlideshow() {
+  window.clearInterval(heroSlideTimer);
+  if (heroSlides.length > 1) {
+    heroSlideTimer = window.setInterval(() => renderHeroSlide(heroSlideIndex + 1), 6000);
+  }
+}
+
+document.getElementById("heroPrev").addEventListener("click", () => {
+  renderHeroSlide(heroSlideIndex - 1);
+  restartHeroSlideshow();
+});
+
+document.getElementById("heroNext").addEventListener("click", () => {
+  renderHeroSlide(heroSlideIndex + 1);
+  restartHeroSlideshow();
+});
+
+listenButton.addEventListener("click", () => {
+  const poem = heroSlides[heroSlideIndex];
+  if (!poem) return;
+  speakText(poem.title, poem.text);
+});
+
+document.getElementById("heroReadButton").addEventListener("click", () => {
+  const poem = heroSlides[heroSlideIndex];
+  if (!poem) return;
+  dialogTitle.textContent = poem.title;
+  dialogText.textContent = poem.text;
+  dialogAuthor.textContent = poem.id ? "— Ajay Ojha" : "— आज की कविता";
+  dialog.showModal();
+});
+
+document.querySelector(".hero").addEventListener("mouseenter", () => window.clearInterval(heroSlideTimer));
+document.querySelector(".hero").addEventListener("mouseleave", restartHeroSlideshow);
+
+refreshHeroSlideshow();
+restartHeroSlideshow();

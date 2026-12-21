@@ -64,10 +64,23 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 }
 .eyebrow { color: var(--maroon); font-size: 13px; letter-spacing: 1px; margin: 0 0 18px; display: flex; align-items: center; gap: 10px; }
 .eyebrow span { width: 34px; height: 1px; background: var(--saffron); }
+#heroSlideLabel { width: auto !important; height: auto; background: transparent !important; }
 .hero h1 { font-family: "Tiro Devanagari Hindi", serif; font-size: clamp(58px, 7vw, 92px); line-height: 1.05; margin: 0; letter-spacing: -4px; font-weight: 400; }
 .hero h1 em { color: var(--maroon); font-weight: 400; }
 .hero-poem { color: var(--muted); font-size: 20px; line-height: 1.9; margin: 28px 0 34px; }
 .hero-actions { display: flex; align-items: center; gap: 28px; }
+#heroSlideTitle { max-width: 620px; transition: opacity .25s ease, transform .25s ease; }
+#heroSlideTitle.slide-changing,
+#heroSlideText.slide-changing,
+#heroSlideImage.slide-changing { opacity: 0; transform: translateY(8px); }
+#heroSlideText { transition: opacity .25s ease, transform .25s ease; min-height: 76px; }
+#heroSlideImage { transition: opacity .25s ease, transform .25s ease; }
+.hero-slide-controls { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.hero-slide-controls button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--maroon); cursor: pointer; font-family: inherit; }
+.hero-slide-controls button:hover { border-color: var(--saffron); }
+.hero-slide-dots { display: flex; gap: 7px; }
+.hero-slide-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #cfc1a7; }
+.hero-slide-dots button.active { width: 22px; border-radius: 7px; background: var(--maroon); }
 .hero-upload { border: 1px solid var(--saffron); background: transparent; color: var(--maroon); height: 54px; padding: 0 16px; cursor: pointer; font-family: inherit; }
 .hero-upload span { margin-right: 8px; }
 .primary-button, .collection button, .listen-button {
