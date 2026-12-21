@@ -27,9 +27,32 @@ const poems = [
   }
 ];
 
-document.querySelectorAll(".poem-card").forEach((card, index) => {
+const deletedDefaultPoems = new Set(JSON.parse(localStorage.getItem("ajay-deleted-default-poems") || "[]"));
+document.querySelectorAll(".poem-card:not(.uploaded-card)").forEach((card) => {
+  const poemId = `default-${card.dataset.title}`;
+  if (deletedDefaultPoems.has(poemId)) {
+    card.remove();
+    return;
+  }
+  card.querySelector(".card-delete").addEventListener("click", () => {
+    if (!window.confirm(`“${card.dataset.title}” कविता हटानी है?`)) return;
+    try {
+      const deleted = JSON.parse(localStorage.getItem("ajay-deleted-default-poems") || "[]");
+      if (!deleted.includes(poemId)) deleted.push(poemId);
+      localStorage.setItem("ajay-deleted-default-poems", JSON.stringify(deleted));
+      card.remove();
+      showUploadFeedback("कविता हटा दी गई है।");
+    } catch (error) {
+      console.error("कविता हटाई नहीं जा सकी।", error);
+      showUploadFeedback("कविता हटाई नहीं जा सकी। कृपया फिर कोशिश करें।", true);
+    }
+  });
+});
+
+document.querySelectorAll(".poem-card:not(.uploaded-card)").forEach((card) => {
   card.querySelector(".read-button").addEventListener("click", () => {
-    const poem = poems[index];
+    const poem = poems.find(item => item.title === card.dataset.title);
+    if (!poem) return;
     dialogTitle.textContent = poem.title;
     dialogText.innerHTML = poem.text.replace(/\n/g, "<br>");
     dialogAuthor.textContent = `— ${poem.author}`;
