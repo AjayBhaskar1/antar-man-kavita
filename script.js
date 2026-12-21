@@ -27,7 +27,21 @@ const poems = [
   }
 ];
 
-const deletedDefaultPoems = new Set(JSON.parse(localStorage.getItem("ajay-deleted-default-poems") || "[]"));
+function readStoredArray(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch (error) {
+    console.error(`संग्रहित जानकारी पढ़ी नहीं जा सकी: ${key}`, error);
+    return [];
+  }
+}
+
+function writeStoredArray(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+const deletedDefaultPoems = new Set(readStoredArray("ajay-deleted-default-poems"));
 document.querySelectorAll(".poem-card:not(.uploaded-card)").forEach((card) => {
   const poemId = `default-${card.dataset.title}`;
   if (deletedDefaultPoems.has(poemId)) {
@@ -37,9 +51,9 @@ document.querySelectorAll(".poem-card:not(.uploaded-card)").forEach((card) => {
   card.querySelector(".card-delete").addEventListener("click", () => {
     if (!window.confirm(`“${card.dataset.title}” कविता हटानी है?`)) return;
     try {
-      const deleted = JSON.parse(localStorage.getItem("ajay-deleted-default-poems") || "[]");
+      const deleted = readStoredArray("ajay-deleted-default-poems");
       if (!deleted.includes(poemId)) deleted.push(poemId);
-      localStorage.setItem("ajay-deleted-default-poems", JSON.stringify(deleted));
+      writeStoredArray("ajay-deleted-default-poems", deleted);
       card.remove();
       showUploadFeedback("कविता हटा दी गई है।");
     } catch (error) {
@@ -224,7 +238,7 @@ document.getElementById("uploadForm").addEventListener("submit", (event) => {
   }
 
   try {
-    const uploaded = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]");
+    const uploaded = readStoredArray("ajay-uploaded-poems");
     const poem = {
       id: createPoemId(),
       title: titleInput.value.trim(),
@@ -233,7 +247,7 @@ document.getElementById("uploadForm").addEventListener("submit", (event) => {
       imageData: croppedImageData
     };
     uploaded.unshift(poem);
-    localStorage.setItem("ajay-uploaded-poems", JSON.stringify(uploaded));
+    writeStoredArray("ajay-uploaded-poems", uploaded);
     addUploadedCard(poem, pendingAudioUrl);
   } catch (error) {
     console.error("कविता संग्रह में सहेजी नहीं जा सकी।", error);
@@ -286,6 +300,7 @@ function addUploadedCard(poem, audioUrl = "") {
       <p></p>
       <div class="card-actions">
         <button class="card-listen" type="button" aria-label="कविता सुनें">▶</button>
+        <button class="card-read" type="button">पूरी कविता</button>
         <button class="card-delete" type="button">कविता हटाएँ</button>
       </div>
     </div>
@@ -299,6 +314,12 @@ function addUploadedCard(poem, audioUrl = "") {
   }
   card.querySelector("h3").textContent = poem.title;
   card.querySelector(".card-copy > p:not(.date)").textContent = poem.text;
+  card.querySelector(".card-read").addEventListener("click", () => {
+    dialogTitle.textContent = poem.title;
+    dialogText.textContent = poem.text;
+    dialogAuthor.textContent = "— Ajay Ojha";
+    dialog.showModal();
+  });
   card.querySelector(".card-listen").addEventListener("click", () => {
     if (audioUrl) {
       playAudio(poem.title, audioUrl);
@@ -309,8 +330,8 @@ function addUploadedCard(poem, audioUrl = "") {
   card.querySelector(".card-delete").addEventListener("click", () => {
     if (!window.confirm(`“${poem.title}” कविता हटानी है?`)) return;
     try {
-      const uploaded = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]");
-      localStorage.setItem("ajay-uploaded-poems", JSON.stringify(uploaded.filter(item => item.id !== poem.id)));
+      const uploaded = readStoredArray("ajay-uploaded-poems");
+      writeStoredArray("ajay-uploaded-poems", uploaded.filter(item => item.id !== poem.id));
       card.remove();
       showUploadFeedback("कविता हटा दी गई है।");
     } catch (error) {
@@ -369,9 +390,9 @@ playerToggle.addEventListener("click", () => {
   }
 });
 
-const savedPoems = JSON.parse(localStorage.getItem("ajay-uploaded-poems") || "[]").map(poem => ({
+const savedPoems = readStoredArray("ajay-uploaded-poems").map(poem => ({
   ...poem,
   id: poem.id || createPoemId()
 }));
-localStorage.setItem("ajay-uploaded-poems", JSON.stringify(savedPoems));
+writeStoredArray("ajay-uploaded-poems", savedPoems);
 savedPoems.forEach(poem => addUploadedCard(poem));

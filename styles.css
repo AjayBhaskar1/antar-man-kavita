@@ -114,6 +114,22 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .uploaded-card .card-image.has-image { min-height: 180px; background: #e9e1d4; }
 .card-actions { display: flex; align-items: center; gap: 10px; }
 .card-listen { width: 38px; height: 38px; border: 1px solid var(--saffron); border-radius: 50%; background: transparent; color: var(--maroon); cursor: pointer; margin-top: 8px; }
+.uploaded-card .card-copy > p:not(.date) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-height: 0;
+}
+.card-read {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--saffron);
+  background: transparent;
+  color: var(--maroon);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
 .card-delete { margin-top: 8px; border: 1px solid #d5a5a0; border-radius: 3px; background: #fff1ef; color: #8d2929; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; padding: 8px 10px; }
 
 .collection { min-height: 280px; background: var(--maroon); color: #fff9e9; display: flex; align-items: center; justify-content: space-between; padding: 55px max(24px, calc((100% - 1132px)/2)); position: relative; overflow: hidden; }
@@ -139,7 +155,7 @@ dialog::backdrop { background: rgba(35,27,20,.72); backdrop-filter: blur(5px); }
 .dialog-close { position: absolute; right: 18px; top: 12px; border: 0; background: transparent; color: var(--ink); font-size: 28px; cursor: pointer; }
 .dialog-category { color: var(--maroon); font-size: 12px; }
 dialog h2 { font-family: "Tiro Devanagari Hindi", serif; font-size: 38px; }
-#dialogText { line-height: 2.2; color: var(--muted); min-height: 120px; }
+#dialogText { line-height: 2.2; color: var(--muted); min-height: 120px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .dialog-author { color: var(--maroon); }
 dialog form { text-align: left; }
 dialog label { display: block; margin: 16px 0; color: var(--ink); font-size: 13px; }
