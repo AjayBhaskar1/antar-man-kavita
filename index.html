@@ -22,7 +22,7 @@
         <a href="#poems">कविताएँ</a>
         <a href="#collection">संग्रह</a>
         <a href="#about">लेखक</a>
-        <button class="nav-upload" id="openUpload" type="button"><span>＋</span> कविता अपलोड</button>
+        <button class="nav-upload" id="openUpload" type="button" onclick="document.getElementById('uploadDialog').showModal()"><span>＋</span> कविता अपलोड</button>
       </nav>
       <button class="theme-button" id="themeButton" aria-label="रंग मोड बदलें">◐</button>
     </header>
@@ -39,7 +39,7 @@
           <div class="hero-actions">
             <a class="primary-button" href="#poems">कविता पढ़ें <span>→</span></a>
             <button class="listen-button" id="listenButton" type="button"><span>▶</span> सुनें</button>
-            <button class="hero-upload" id="heroUpload" type="button"><span>＋</span> कविता अपलोड करें</button>
+            <button class="hero-upload" id="heroUpload" type="button" onclick="document.getElementById('uploadDialog').showModal()"><span>＋</span> कविता अपलोड करें</button>
           </div>
         </div>
         <div class="hero-art" aria-label="प्राचीन भारतीय कला से प्रेरित चित्र">
@@ -110,7 +110,7 @@
           <h2>हर शब्द में एक दुनिया</h2>
         </div>
         <div class="collection-actions">
-          <button type="button" id="collectionUpload">कविता अपलोड करें <span>＋</span></button>
+          <button type="button" id="collectionUpload" onclick="document.getElementById('uploadDialog').showModal()">कविता अपलोड करें <span>＋</span></button>
           <button type="button" id="collectionButton">संग्रह देखें <span>→</span></button>
         </div>
       </section>

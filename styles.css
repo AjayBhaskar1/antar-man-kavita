@@ -48,6 +48,7 @@ nav a { color: var(--muted); text-decoration: none; font-size: 15px; position: r
 nav a.active, nav a:hover { color: var(--maroon); }
 nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 24px; height: 2px; background: var(--maroon); transform: translateX(-50%); }
 .nav-upload { border: 0; background: var(--maroon); color: #fff8eb; height: 42px; padding: 0 16px; cursor: pointer; font-family: inherit; font-size: 13px; }
+.nav-upload { position: relative; z-index: 10; }
 .nav-upload span { margin-right: 6px; }
 .theme-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
 
