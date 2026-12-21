@@ -62,6 +62,8 @@ const playerToggle = document.getElementById("playerToggle");
 let pendingAudioUrl = "";
 
 document.getElementById("openUpload").addEventListener("click", () => uploadDialog.showModal());
+document.getElementById("heroUpload").addEventListener("click", () => uploadDialog.showModal());
+document.getElementById("collectionUpload").addEventListener("click", () => uploadDialog.showModal());
 uploadClose.addEventListener("click", () => uploadDialog.close());
 
 fileInput.addEventListener("change", async (event) => {

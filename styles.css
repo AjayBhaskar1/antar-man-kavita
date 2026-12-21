@@ -67,6 +67,8 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .hero h1 em { color: var(--maroon); font-weight: 400; }
 .hero-poem { color: var(--muted); font-size: 20px; line-height: 1.9; margin: 28px 0 34px; }
 .hero-actions { display: flex; align-items: center; gap: 28px; }
+.hero-upload { border: 1px solid var(--saffron); background: transparent; color: var(--maroon); height: 54px; padding: 0 16px; cursor: pointer; font-family: inherit; }
+.hero-upload span { margin-right: 8px; }
 .primary-button, .collection button, .listen-button {
   border: 0; cursor: pointer; text-decoration: none; font-family: inherit;
 }
@@ -116,6 +118,7 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .eyebrow.light { color: #dfbd83; }
 .collection h2 { position: relative; z-index: 2; }
 .collection button { position: relative; z-index: 2; height: 52px; border: 1px solid #bd9970; background: transparent; color: #fff; padding: 0 20px; display: flex; align-items: center; gap: 30px; font-family: inherit; }
+.collection-actions { position: relative; z-index: 3; display: flex; gap: 12px; }
 
 .about { max-width: 1132px; margin: 0 auto; padding: 110px 24px; display: grid; grid-template-columns: 42% 58%; align-items: center; }
 .about-portrait { height: 440px; position: relative; }
@@ -168,6 +171,8 @@ footer p { color: var(--muted); font-size: 12px; }
   .hero { min-height: 610px; align-items: start; padding-top: 70px; }
   .hero h1 { font-size: 54px; letter-spacing: -2px; }
   .hero-poem { font-size: 17px; }
+  .hero-actions { flex-wrap: wrap; gap: 18px; }
+  .hero-upload { height: 46px; }
   .hero-art { right: -260px; top: 90px; }
   .poem-section { padding-top: 70px; }
   .section-heading { align-items: start; }
@@ -177,6 +182,8 @@ footer p { color: var(--muted); font-size: 12px; }
   .featured { grid-column: auto; }
   .featured .card-image, .card-image { height: 260px; }
   .collection { align-items: flex-start; flex-direction: column; gap: 35px; }
+  .collection-actions { flex-direction: column; width: 100%; }
+  .collection-actions button { width: 100%; justify-content: space-between; }
   .about { grid-template-columns: 1fr; padding-top: 75px; }
   .about-portrait { height: 380px; width: calc(100% - 24px); }
   .about-copy { padding: 55px 0 0; }
