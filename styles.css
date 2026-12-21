@@ -110,7 +110,8 @@ nav a.active::after { content: ""; position: absolute; left: 50%; bottom: -34px;
 .uploaded-card .card-image { height: 180px; background: linear-gradient(135deg, #eadcc0, #c79572); display: grid; place-items: center; color: var(--maroon); font-size: 58px; }
 .uploaded-card .card-image::before { content: "अ"; }
 .uploaded-card .card-image.has-image::before { content: none; }
-.uploaded-card .card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uploaded-card .card-image img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.uploaded-card .card-image.has-image { min-height: 180px; background: #e9e1d4; }
 .card-actions { display: flex; align-items: center; gap: 10px; }
 .card-listen { width: 38px; height: 38px; border: 1px solid var(--saffron); border-radius: 50%; background: transparent; color: var(--maroon); cursor: pointer; margin-top: 8px; }
 .card-delete { margin-top: 8px; border: 1px solid #d5a5a0; border-radius: 3px; background: #fff1ef; color: #8d2929; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600; padding: 8px 10px; }

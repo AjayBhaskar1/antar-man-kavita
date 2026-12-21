@@ -134,6 +134,7 @@ imageFileInput.addEventListener("change", () => {
     cropOffsetY = 0;
     cropZoom.value = "1";
     renderCrop();
+    applyCurrentCrop();
   };
   cropImage.src = pendingImageUrl;
 });
@@ -158,6 +159,7 @@ function renderCrop() {
 cropZoom.addEventListener("input", () => {
   cropZoomValue = Number(cropZoom.value);
   renderCrop();
+  invalidateCrop();
 });
 
 cropViewport.addEventListener("pointerdown", (event) => {
@@ -170,6 +172,7 @@ cropViewport.addEventListener("pointermove", (event) => {
   cropOffsetY += event.clientY - cropPointer.y;
   cropPointer = { x: event.clientX, y: event.clientY };
   renderCrop();
+  invalidateCrop();
 });
 cropViewport.addEventListener("pointerup", () => {
   cropPointer = null;
@@ -178,7 +181,9 @@ cropViewport.addEventListener("pointercancel", () => {
   cropPointer = null;
 });
 
-document.getElementById("applyCrop").addEventListener("click", () => {
+document.getElementById("applyCrop").addEventListener("click", applyCurrentCrop);
+
+function applyCurrentCrop() {
   if (!cropImage.naturalWidth) return;
   const viewportRect = cropViewport.getBoundingClientRect();
   const imageRect = cropImage.getBoundingClientRect();
@@ -196,7 +201,13 @@ document.getElementById("applyCrop").addEventListener("click", () => {
   croppedImageData = canvas.toDataURL("image/jpeg", 0.84);
   croppedPreview.src = croppedImageData;
   cropResult.hidden = false;
-});
+}
+
+function invalidateCrop() {
+  if (!croppedImageData) return;
+  croppedImageData = "";
+  cropResult.hidden = true;
+}
 
 document.getElementById("uploadForm").addEventListener("submit", (event) => {
   event.preventDefault();
